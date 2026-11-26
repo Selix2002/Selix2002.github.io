@@ -1,0 +1,1312 @@
+/* ==========================================================
+   Portafolio — Sebastián Muñoz
+   Paleta oscura: negro, grises y blanco.
+   ========================================================== */
+
+:root {
+  --fondo: #0A0A0A;
+  --superficie: #121212;
+  --linea: #1F1F1F;
+  --linea-fuerte: #2E2E2E;
+  --texto: #F5F5F5;
+  --texto-2: #C8C8C8;
+  --texto-3: #9A9A9A; /* 6.9:1 sobre --fondo: válido para texto pequeño */
+  --gris-nombre: #8C8C8C;
+
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --margen: clamp(20px, 5vw, 64px);
+  --curva: cubic-bezier(.2, .8, .2, 1);
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--texto);
+  color: var(--fondo);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.saltar:focus { top: 16px; }
+
+/* ---------- Barra superior ---------- */
+
+.barra {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 20px var(--margen);
+  transition: background-color .4s ease, border-color .4s ease, padding .4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.barra--con-fondo {
+  background: rgba(10, 10, 10, .72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--linea);
+  padding-block: 14px;
+}
+
+.barra__logo {
+  justify-self: start;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+.barra__logo span { color: var(--texto-3); }
+
+.barra__nav {
+  position: relative;
+  display: flex;
+  gap: clamp(0px, 1vw, 12px);
+  font-size: 14px;
+}
+.barra__nav a {
+  position: relative;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--texto-2);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.barra__nav a:hover,
+.barra__nav a.es-activo { color: var(--texto); }
+
+/* Píldora que se desliza al link de la sección en pantalla (la mueve main.js). */
+.barra__indicador {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .08);
+  opacity: 0;
+  transition: transform .55s var(--curva), width .55s var(--curva), opacity .3s ease;
+}
+.barra__indicador--visible { opacity: 1; }
+
+/* Progreso de lectura: una línea de 1 px bajo la barra. */
+.barra__progreso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .15), var(--texto));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.idioma {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+}
+
+/* La píldora blanca se desliza entre ES y EN en vez de saltar. */
+@supports selector(:has(*)) {
+  .idioma::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 44px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--texto);
+    transition: translate .45s var(--curva);
+  }
+  .idioma:has([data-idioma="en"][aria-pressed="true"])::before { translate: 46px 0; }
+  .idioma__btn { position: relative; z-index: 1; }
+  .idioma .idioma__btn[aria-pressed="true"] { background: transparent; }
+}
+
+.idioma__btn {
+  min-width: 44px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-3);
+  font: 600 13px var(--sans);
+  cursor: pointer;
+  transition: background-color .25s ease, color .35s ease .05s;
+}
+.idioma__btn:hover { color: var(--texto); }
+.idioma__btn[aria-pressed="true"] {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 120px var(--margen) 64px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portada__fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Foto de la región: ocupa la parte baja y se funde a negro hacia arriba y a la izquierda.
+   main.js añade .portada--con-foto solo si assets/img/portada.jpg existe. */
+.portada__foto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68%;
+  opacity: 0;
+  background-position: 62% 40%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: grayscale(1) contrast(1.05);
+}
+.portada--con-foto .portada__foto {
+  background-image: url("../img/portada.jpg");
+  opacity: .6;
+  animation: foto-entrar 2.8s var(--curva) both;
+}
+
+.portada__velo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68%;
+  background:
+    linear-gradient(90deg, rgba(10,10,10,.96) 0%, rgba(10,10,10,.82) 30%, rgba(10,10,10,.2) 62%, rgba(10,10,10,0) 100%),
+    linear-gradient(180deg, #0A0A0A 0%, rgba(10,10,10,.55) 32%, rgba(10,10,10,.15) 62%, rgba(10,10,10,.8) 100%);
+}
+
+@keyframes foto-entrar {
+  from { opacity: 0; transform: scale(1.08); }
+  to   { opacity: .6; transform: none; }
+}
+
+.portada__lugar {
+  display: none;
+  position: absolute;
+  right: var(--margen);
+  bottom: 28px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: #A8A8A8;
+}
+.portada--con-foto .portada__lugar {
+  display: block;
+  animation: aparecer 1s 1s ease-out both;
+}
+
+.portada__brillo {
+  position: absolute;
+  right: -10vw;
+  top: -10vh;
+  width: 70vw;
+  height: 90vh;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .045), transparent);
+}
+
+/* Foco de luz que sigue al mouse con inercia (main.js lo mueve con transform). */
+.portada__foco {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .065), rgba(255, 255, 255, .02) 50%, transparent);
+  opacity: 0;
+  transition: opacity .8s ease;
+  will-change: transform;
+}
+.portada--foco .portada__foco { opacity: 1; }
+
+/* Anillos concéntricos centrados fuera del borde derecho.
+   --mx/--my (mouse, de -1 a 1) y --sp (avance del scroll en la portada, de 0 a 1)
+   los pone main.js; cada anillo se desplaza según su profundidad. */
+.orbita,
+.orbita__giro {
+  --prof: 12px;
+  position: absolute;
+  left: calc(100% - 4vw);
+  top: 44%;
+  border-radius: 50%;
+  translate:
+    calc(-50% - var(--mx, 0) * var(--prof))
+    calc(-50% - var(--my, 0) * var(--prof) + var(--sp, 0) * var(--prof) * 5);
+}
+
+/* Bordes translúcidos para que los anillos se vean igual sobre negro o sobre la foto. */
+.orbita { border: 1px solid rgba(255, 255, 255, .07); }
+.orbita--1 { width: 52vmax; height: 52vmax; }
+.orbita--2 { width: 80vmax; height: 80vmax; border-color: rgba(255, 255, 255, .05); --prof: 22px; }
+.orbita--3 { width: 112vmax; height: 112vmax; border-color: rgba(255, 255, 255, .035); --prof: 34px; }
+
+.orbita__giro {
+  width: 52vmax;
+  height: 52vmax;
+  animation: girar 60s linear infinite;
+}
+
+.orbita__punto {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--texto);
+  box-shadow: 0 0 12px 2px rgba(255, 255, 255, .35);
+}
+
+@keyframes girar {
+  from { rotate: -60deg; }
+  to   { rotate: 300deg; }
+}
+
+.portada__contenido {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform-origin: 0 50%;
+}
+
+/* Al bajar, el contenido se queda atrás, se achica, se desenfoca y se desvanece. */
+.portada--saliendo .portada__contenido {
+  opacity: calc(1 - var(--sp) * 1.25);
+  transform: translate3d(0, calc(var(--sp) * 90px), 0) scale(calc(1 - var(--sp) * .05));
+  filter: blur(calc(var(--sp) * 5px));
+}
+
+.portada__rol {
+  margin: 0 0 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.portada__nombre {
+  margin: 0;
+  /* Escala con el ancho, pero sin pasarse en pantallas bajas (laptops de 768 px). */
+  font-size: clamp(4rem, min(13.5vw, 21svh), 13rem);
+  line-height: .9;
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+
+.linea {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .06em;
+  margin-bottom: -.06em;
+}
+
+.linea__texto {
+  display: block;
+  animation: subir 1.1s var(--curva) both;
+}
+.linea:nth-child(2) .linea__texto { animation-delay: .12s; }
+.linea__texto--gris { color: var(--gris-nombre); }
+
+.portada__lead {
+  max-width: 34rem;
+  margin: 36px 0 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+
+.portada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--curva),
+    translate .4s var(--curva); /* translate: efecto magnético (main.js) */
+}
+.boton:hover { transform: translateY(-2px); }
+.boton svg { transition: transform .25s var(--curva); }
+.boton:hover svg { transform: translateY(2px); }
+
+.boton--claro {
+  background: var(--texto);
+  color: var(--fondo);
+  font-weight: 600;
+}
+.boton--claro:hover { background: #FFFFFF; }
+
+.boton--contorno {
+  border: 1px solid var(--linea-fuerte);
+  color: var(--texto);
+}
+.boton--contorno:hover { border-color: var(--texto-3); }
+
+/* ---------- Íconos de tecnologías ---------- */
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tecnologias li { display: flex; }
+
+.icono {
+  display: block;
+  width: 26px;
+  height: 26px;
+  background-color: var(--texto-3);
+  -webkit-mask: var(--icono) center / contain no-repeat;
+  mask: var(--icono) center / contain no-repeat;
+  transition: background-color .25s ease;
+}
+.tecnologias li:hover .icono { background-color: var(--texto); }
+
+.icono--linux      { --icono: url("../iconos/linux.svg"); }
+.icono--python     { --icono: url("../iconos/python.svg"); }
+.icono--docker     { --icono: url("../iconos/docker.svg"); width: 30px; }
+.icono--aws        { --icono: url("../iconos/aws.svg"); width: 34px; }
+.icono--postgresql { --icono: url("../iconos/postgresql.svg"); }
+.icono--github     { --icono: url("../iconos/github.svg"); }
+
+.tecnologias__enlace {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -9px;
+  border-radius: 50%;
+}
+
+/* ---------- Indicador "Desliza" ---------- */
+
+.desliza {
+  position: absolute;
+  right: var(--margen);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  color: var(--texto-3);
+  text-decoration: none;
+  animation: aparecer 1s .9s ease-out both;
+}
+.desliza:hover { color: var(--texto); }
+
+.desliza__estrella {
+  color: var(--texto);
+  animation: titilar 3s ease-in-out infinite;
+}
+
+.desliza__texto {
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.desliza__linea {
+  position: relative;
+  width: 1px;
+  height: 64px;
+  overflow: hidden;
+  background: var(--linea-fuerte);
+}
+.desliza__linea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--texto);
+  animation: recorrer 2.2s ease-in-out infinite;
+}
+
+/* ---------- Animaciones ---------- */
+
+.aparecer { animation: aparecer .9s var(--curva) both; }
+.portada__rol.aparecer      { animation-delay: .05s; }
+.portada__lead.aparecer     { animation-delay: .45s; }
+.portada__acciones.aparecer { animation-delay: .55s; }
+.tecnologias.aparecer       { animation-delay: .65s; }
+
+@keyframes subir {
+  from { transform: translateY(105%); }
+  to   { transform: none; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes recorrer {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes titilar {
+  0%, 100% { opacity: 1;  transform: scale(1) rotate(0); }
+  50%      { opacity: .4; transform: scale(.75) rotate(45deg); }
+}
+
+/* Cambio de idioma (View Transitions): fundido suave de toda la página. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .5s;
+  animation-timing-function: var(--curva);
+}
+
+/* Grano de película muy tenue, para que el negro plano tenga textura. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 70;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .05;
+  animation: grano 1s steps(1) infinite;
+}
+
+@keyframes grano {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-4%, 3%); }
+  40%  { transform: translate(3%, -5%); }
+  60%  { transform: translate(-6%, -2%); }
+  80%  { transform: translate(5%, 4%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .barra { grid-template-columns: 1fr auto; }
+  .barra__nav { display: none; }
+  .desliza { display: none; }
+  .orbita, .orbita__giro { left: 100%; top: 30%; }
+}
+
+@media (max-width: 480px) {
+  .portada { padding-top: 104px; align-items: flex-end; }
+  .portada__acciones { width: 100%; }
+  .boton { flex: 1 1 auto; justify-content: center; }
+}
+
+/* ==========================================================
+   Proyectos: escenario fijo con transición continua
+   ========================================================== */
+
+.ceja {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.gris { color: var(--gris-nombre); }
+
+.proyectos__intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--margen);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.proyectos__titulo {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: .95;
+  font-weight: 600;
+  letter-spacing: -.05em;
+}
+
+.proyectos__desliza {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 32px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.trazo-vertical {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 48px;
+  overflow: hidden;
+  background: var(--linea-fuerte);
+}
+.trazo-vertical::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--texto);
+  animation: recorrer 2.2s ease-in-out infinite;
+}
+
+/* ----- Proyecto (modo base: apilado, para celular, sin JS o movimiento reducido) ----- */
+
+.escenario__fijo {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 var(--margen);
+  display: flex;
+  flex-direction: column;
+  gap: 112px;
+}
+
+.escenario__anillo,
+.escenario__ceja,
+.escenario__contador,
+.escenario__progreso { display: none; }
+
+.proyecto {
+  display: grid;
+  gap: 32px;
+}
+
+.js .escenario:not(.escenario--activo) .proyecto {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s var(--curva), transform .9s var(--curva);
+}
+.js .escenario:not(.escenario--activo) .proyecto.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.proyecto__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.proyecto__etiqueta {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.proyecto__titulo {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.proyecto__desc {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+
+.proyecto__tec {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--texto-3);
+}
+
+.proyecto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boton--chico { height: 46px; padding: 0 22px; font-size: 14px; }
+
+.proyecto__visual {
+  position: relative;
+  height: clamp(440px, 62vw, 500px);
+  border-radius: 20px;
+  background: var(--superficie);
+  border: 1px solid #262626;
+  overflow: hidden;
+}
+
+.proyecto__visual-contenido {
+  position: absolute;
+  inset: 0;
+}
+
+.proyectos__mas {
+  display: flex;
+  justify-content: center;
+  padding: 128px var(--margen) 160px;
+}
+
+/* ----- Modo escenario (escritorio): lo activa main.js ----- */
+
+.escenario--activo {
+  --ancho-visual: min(644px, 46vw);
+  --alto-visual: min(600px, 66vh);
+  /* El anillo cabe entero: deja 60 px arriba y abajo, y no se sale por la derecha. */
+  --diametro: min(calc(100vh - 120px), calc(var(--margen) * 2 + var(--ancho-visual) - 40px));
+  height: 400vh; /* (3 proyectos + 1) pantallas de recorrido */
+}
+
+.escenario--activo .escenario__fijo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-width: none;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.escenario--activo .escenario__anillo {
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: calc(var(--margen) + var(--ancho-visual) / 2);
+  width: var(--diametro);
+  height: var(--diametro);
+  translate: 50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .07);
+  /* Por encima de los paneles: la bola nunca queda oculta tras sus esquinas. */
+  z-index: 5;
+  pointer-events: none;
+}
+
+.escenario__giro {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Bola blanca brillante: empieza arriba del anillo y baja con el scroll. */
+.escenario__bola {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow:
+    0 0 10px 2px rgba(255, 255, 255, .7),
+    0 0 28px 8px rgba(255, 255, 255, .22),
+    0 0 64px 18px rgba(255, 255, 255, .07);
+  animation: brillar 2.6s ease-in-out infinite;
+}
+
+@keyframes brillar {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.25); }
+}
+
+.escenario--activo .escenario__ceja {
+  display: block;
+  position: absolute;
+  left: var(--margen);
+  top: 11vh;
+}
+
+.escenario--activo .escenario__contador {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  position: absolute;
+  left: calc(var(--margen) - .06em);
+  top: 16vh;
+  font-size: clamp(88px, 16vh, 150px);
+}
+
+.escenario__ventana {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.escenario__rodillo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+
+.escenario__total {
+  margin-top: .16em;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--texto-3);
+}
+
+.escenario--activo .proyecto {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  /* Perspectiva centrada en el panel, para la inclinación 3D al pasar el mouse. */
+  perspective: 1800px;
+  perspective-origin: calc(100% - var(--margen) - var(--ancho-visual) / 2) 50%;
+}
+.escenario--activo .proyecto.es-actual { pointer-events: auto; }
+.escenario--activo .proyecto:nth-of-type(1) { z-index: 1; }
+.escenario--activo .proyecto:nth-of-type(2) { z-index: 2; }
+.escenario--activo .proyecto:nth-of-type(3) { z-index: 3; }
+
+.escenario--activo .proyecto__texto {
+  position: absolute;
+  left: var(--margen);
+  top: calc(16vh + clamp(88px, 16vh, 150px) + 4vh);
+  width: min(540px, calc(100vw - var(--ancho-visual) - var(--margen) * 2 - 56px));
+}
+
+.escenario--activo .proyecto__texto > * { will-change: transform, opacity, filter; }
+
+.escenario--activo .proyecto__visual {
+  position: absolute;
+  right: var(--margen);
+  top: calc(50vh - var(--alto-visual) / 2);
+  width: var(--ancho-visual);
+  height: var(--alto-visual);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .7);
+  will-change: clip-path, transform, filter;
+  transition: rotate .7s var(--curva);
+}
+
+/* Reflejo que sigue al cursor sobre el panel inclinado (--gx/--gy los pone main.js). */
+.escenario--activo .proyecto__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(480px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .07), transparent 60%);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.escenario--activo .proyecto__visual.inclinado::after { opacity: 1; }
+
+.escenario--activo .escenario__progreso {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  left: var(--margen);
+  bottom: 7vh;
+}
+
+.escenario__progreso span {
+  display: block;
+  width: 72px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--linea-fuerte);
+}
+
+.escenario__progreso i {
+  display: block;
+  height: 100%;
+  background: var(--texto);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ----- Ilustraciones de cada proyecto ----- */
+
+.mock-web { display: flex; flex-direction: column; }
+
+.mock-web__barra {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid #222;
+}
+.punto { width: 10px; height: 10px; border-radius: 50%; background: #2E2E2E; }
+.mock-web__url {
+  margin-left: 12px;
+  flex: 1;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #1A1A1A;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--texto-3);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.mock-web__cuerpo { flex: 1; display: flex; min-height: 0; }
+
+.mock-web__lateral {
+  width: 22%;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid #1E1E1E;
+}
+.mock-web__lateral i,
+.mock-chat__ia i,
+.mock-movil__fila i {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: #242424;
+}
+
+/* Si el panel es bajo, los mensajes más antiguos se cortan por arriba, como en un chat real. */
+.mock-chat {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+  overflow: hidden;
+}
+.mock-chat p { margin: 0; }
+.mock-chat__usuario {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--texto);
+  color: var(--fondo);
+}
+.mock-chat__ia {
+  position: relative;
+  align-self: flex-start;
+  width: 82%;
+  padding: 14px 16px;
+  border-radius: 14px 14px 14px 4px;
+  background: #1C1C1C;
+  color: #D8D8D8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mock-chat__ia i { height: 8px; background: #2A2A2A; transform-origin: left; }
+
+/* "Escribiendo…": solo se ve durante la animación, antes de la respuesta. */
+.mock-chat__escribiendo {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  display: flex;
+  gap: 5px;
+  opacity: 0;
+}
+.mock-chat__escribiendo b {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8A8A8A;
+}
+
+/* Intento de prompt injection ya neutralizado (estado final). */
+.mock-chat__usuario--ataque {
+  border: 1px solid #333;
+  background: #1A1A1A;
+  color: #8A8A8A;
+  text-decoration: line-through;
+  text-decoration-color: #8A8A8A;
+}
+
+.mock-chat__bloqueo {
+  align-self: flex-end;
+  margin-top: -6px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #3A3A3A;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+.mock-chat__bloqueo svg { flex-shrink: 0; }
+.mock-chat__entrada {
+  margin-top: auto !important;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid #2A2A2A;
+  color: #8A8A8A;
+  font-size: 13px;
+}
+
+.mock-aws {
+  padding: clamp(24px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.mock-aws__region { color: var(--texto-3); letter-spacing: .1em; }
+.mock-aws__marco {
+  position: relative;
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+  border: 1px dashed #333;
+  border-radius: 16px;
+}
+.mock-aws__iam {
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  padding: 0 8px;
+  background: var(--superficie);
+  color: var(--texto-3);
+  font-size: 11px;
+}
+.mock-aws__fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mock-aws__fila--der { justify-content: flex-end; }
+.nodo {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  color: #D8D8D8;
+  white-space: nowrap;
+}
+.nodo--claro { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+.enlace {
+  position: relative;
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background: #444;
+  transform-origin: left;
+}
+
+/* Paquete de luz que recorre el enlace (lo anima la sección de ilustraciones). */
+.enlace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 100%;
+  height: 11px;
+  opacity: 0;
+  background: radial-gradient(circle at 5px 50%, #FFF 0 2px, rgba(255, 255, 255, .3) 3px, transparent 6px) no-repeat;
+}
+
+.mock-aws__terminal { display: flex; flex-direction: column; gap: 6px; }
+.mock-aws__comando { color: var(--texto-3); white-space: nowrap; }
+.mock-aws__tipeo {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mock-aws__salida { color: var(--texto-2); }
+
+.mock-movil { display: grid; place-items: center; }
+.mock-movil__telefono {
+  width: min(270px, 70%);
+  height: 88%;
+  box-sizing: border-box;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 40px;
+  border: 1px solid #333;
+  background: #0E0E0E;
+}
+.mock-movil__titulo {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.mock-movil__total {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.mock-movil__separador { height: 1px; background: #222; }
+.mock-movil__fila { display: flex; justify-content: space-between; }
+.mock-movil__aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #1A1A1A;
+  color: var(--texto-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mock-movil__check {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--texto);
+  stroke-dasharray: 24;
+}
+
+/* ----- Ilustraciones animadas -----
+   Sin JS se ven completas. Con JS parten ocultas y main.js añade .en-escena
+   cuando el proyecto está en pantalla: ahí cada pieza entra en orden. Al salir
+   de pantalla se quita la clase, así la secuencia se repite al volver. */
+
+.js .proyecto:not(.en-escena) :is(
+  .mock-chat__usuario, .mock-chat__ia, .mock-chat__bloqueo,
+  .mock-aws__region, .mock-aws__marco, .mock-aws__salida,
+  .mock-movil__fila, .mock-movil__aviso
+) { opacity: 0; }
+.js .proyecto:not(.en-escena) .mock-aws__tipeo { width: 0; }
+
+/* P1 · chat: pregunta, "escribiendo…", respuesta y un ataque bloqueado. */
+.js .en-escena .mock-chat__usuario { transform-origin: right bottom; animation: pop .5s var(--curva) .2s both; }
+.js .en-escena .mock-chat__ia { transform-origin: left bottom; animation: pop .5s var(--curva) .45s both; }
+.js .en-escena .mock-chat__escribiendo { animation: pensar 1s .55s both; }
+.js .en-escena .mock-chat__escribiendo b { animation: rebote .8s ease-in-out infinite; }
+.js .en-escena .mock-chat__escribiendo b:nth-child(2) { animation-delay: .12s; }
+.js .en-escena .mock-chat__escribiendo b:nth-child(3) { animation-delay: .24s; }
+.js .en-escena .mock-chat__ia > p { animation: mostrar .4s ease-out 1.4s both; }
+.js .en-escena .mock-chat__ia > i { animation: crecer .55s var(--curva) 1.5s both; }
+.js .en-escena .mock-chat__ia > i:nth-of-type(2) { animation-delay: 1.6s; }
+.js .en-escena .mock-chat__ia > i:nth-of-type(3) { animation-delay: 1.7s; }
+.js .en-escena .mock-chat__usuario--ataque {
+  animation: pop .5s var(--curva) 1.95s both, neutralizar .5s ease 2.5s both;
+}
+.js .en-escena .mock-chat__bloqueo {
+  transform-origin: right center;
+  animation: pop .45s var(--curva) 2.65s both, destello 1.2s ease-out 2.8s both;
+}
+.js .en-escena .mock-chat__entrada::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  margin-right: 8px;
+  background: var(--texto-2);
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+/* P2 · AWS: se tipea el comando, aparece la infraestructura y circulan peticiones. */
+.mock-aws__fila > :nth-child(1)      { --e: 1s;    --g: 2s; }
+.mock-aws__fila > :nth-child(2)      { --e: 1.08s; --g: 2s; }
+.mock-aws__fila > :nth-child(3)      { --e: 1.16s; --g: 2.9s; }
+.mock-aws__fila > :nth-child(4)      { --e: 1.24s; --g: 2.9s; }
+.mock-aws__fila > :nth-child(5)      { --e: 1.32s; --g: 3.8s; }
+.mock-aws__fila--der > :nth-child(1) { --e: 1.4s;  --g: 4s; }
+.mock-aws__fila--der > :nth-child(2) { --e: 1.48s; --g: 4.15s; }
+.mock-aws__fila--der > :nth-child(3) { --e: 1.56s; --g: 4.3s; }
+
+.js .en-escena .mock-aws__region { animation: mostrar .5s ease-out .1s both; }
+.js .en-escena .mock-aws__tipeo { animation: tipear .8s steps(17) .2s both; }
+.js .en-escena .mock-aws__comando::after {
+  content: "";
+  display: inline-block;
+  vertical-align: top;
+  width: 7px;
+  height: 1.3em;
+  margin-left: 3px;
+  background: var(--texto-3);
+  animation: parpadeo 1s steps(1) infinite;
+}
+.js .en-escena .mock-aws__marco { animation: pop .55s var(--curva) .9s both; }
+.js .en-escena .nodo { animation: pop .45s var(--curva) var(--e) both, encender 3s ease-out var(--g) infinite; }
+.js .en-escena .enlace { animation: crecer .4s var(--curva) var(--e) both; }
+.js .en-escena .enlace::after { animation: paquete 3s linear var(--g) infinite; }
+.js .en-escena .mock-aws__salida { animation: pop .45s var(--curva) 1.75s both; }
+
+/* P3 · móvil: los gastos llegan como notificaciones y se verifica el correo. */
+.js .en-escena .mock-movil__fila { animation: deslizar .5s var(--curva) .4s both; }
+.js .en-escena .mock-movil__fila:nth-of-type(2) { animation-delay: .52s; }
+.js .en-escena .mock-movil__fila:nth-of-type(3) { animation-delay: .64s; }
+.js .en-escena .mock-movil__fila:nth-of-type(4) { animation-delay: .76s; }
+.js .en-escena .mock-movil__aviso { animation: pop .5s var(--curva) 1.25s both; }
+.js .en-escena .mock-movil__check path { animation: trazar .45s ease-out 1.5s both; }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes mostrar   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes crecer    { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes deslizar  {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes parpadeo  { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pensar    { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rebote {
+  0%, 80%, 100% { transform: none; opacity: .35; }
+  40%           { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes neutralizar {
+  from { background: var(--texto); color: var(--fondo); border-color: var(--texto); text-decoration-color: transparent; }
+}
+@keyframes destello {
+  from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .35); }
+  to   { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+}
+@keyframes tipear    { from { width: 0; } to { width: 17ch; } }
+@keyframes encender {
+  0%, 24%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 0 0 0 rgba(255, 255, 255, 0); }
+  7%            { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 0 24px 2px rgba(255, 255, 255, .22); }
+}
+@keyframes paquete {
+  0%        { opacity: 0; transform: translateX(-5px); }
+  4%, 26%   { opacity: 1; }
+  30%, 100% { opacity: 0; transform: translateX(calc(100% - 5px)); }
+}
+@keyframes trazar    { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+
+/* Pantallas angostas (modo apilado): ilustraciones más compactas para que todo quepa. */
+@media (max-width: 760px) {
+  .mock-web__lateral { display: none; }
+}
+
+@media (max-width: 600px) {
+  .proyecto__visual { height: 460px; }
+  .mock-chat { padding: 18px; gap: 12px; font-size: 13px; }
+  .mock-chat__bloqueo { padding: 5px 10px; font-size: 10px; }
+  .mock-aws { padding: 20px; gap: 16px; font-size: 11px; }
+  .mock-aws__marco { padding: 22px 14px 16px; gap: 14px; }
+  .mock-aws__fila { gap: 6px; }
+  .enlace { min-width: 10px; }
+  .nodo { padding: 9px 10px; }
+}
+
+@media (max-width: 860px) {
+  .portada__foto, .portada__velo { height: 60%; }
+  .portada__velo {
+    background: linear-gradient(180deg, #0A0A0A 0%, rgba(10,10,10,.55) 40%, rgba(10,10,10,.85) 100%);
+  }
+  .portada__lugar { left: var(--margen); right: auto; bottom: 16px; }
+}
