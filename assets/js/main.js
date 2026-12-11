@@ -75,6 +75,8 @@
   /* ---------- Idioma ---------- */
 
   var idiomaActual = null;
+  // Funciones a llamar cuando cambian los textos (p. ej. para volver a medir tarjetas).
+  var alCambiarTextos = [];
 
   function leerIdiomaGuardado() {
     try {
@@ -138,6 +140,7 @@
         document.querySelectorAll(SELECTOR_MEZCLA).forEach(function (el) { mezclar(el, 700); });
       }
       ubicarIndicador();
+      alCambiarTextos.forEach(function (fn) { fn(); });
     }
 
     // View Transitions: fundido de la página completa. Sin soporte, cambia directo.
@@ -551,4 +554,275 @@
   }
 
   iniciarEscenario();
+
+  /* ---------- Experiencia: galería fija con línea de tiempo ---------- */
+
+  function iniciarGaleria() {
+    var galeria = document.getElementById("galeria");
+    if (!galeria) return;
+
+    var pista = galeria.querySelector(".galeria__pista");
+    var hitos = Array.prototype.slice.call(pista.querySelectorAll(".hito"));
+    var total = hitos.length;
+    var rodillo = galeria.querySelector(".galeria__rodillo");
+    var relleno = galeria.querySelector(".linea-tiempo__relleno");
+    var marcas = Array.prototype.slice.call(galeria.querySelectorAll(".linea-tiempo__hito"));
+    var anterior = galeria.querySelector('[data-paso="-1"]');
+    var siguiente = galeria.querySelector('[data-paso="1"]');
+
+    var consultaPantalla = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+    var activo = false;
+    var pendiente = false;
+    var actual = 0;
+    var ajustes = hitos.map(function () { return 1; });
+
+    // En pantallas bajas, una tarjeta más alta que el espacio disponible se achica hasta caber entera.
+    function medir() {
+      var alto = pista.clientHeight;
+      ajustes = hitos.map(function (hito) {
+        var natural = hito.offsetHeight;
+        return natural > alto && alto > 0 ? alto / natural : 1;
+      });
+    }
+
+    function dibujar() {
+      pendiente = false;
+      var caja = galeria.getBoundingClientRect();
+      var recorrido = caja.height - window.innerHeight;
+      var avance = recorrido > 0 ? limitar(-caja.top / recorrido) : 0;
+
+      // p va de 0 a (total - 1). Cada hito se queda quieto un tramo y luego se desliza al siguiente.
+      var s = avance * (total - 1);
+      var k = Math.min(Math.floor(s), total - 2);
+      var p = k + suave(limitar((s - k - 0.3) / 0.55));
+      actual = Math.round(p);
+
+      hitos.forEach(function (hito, i) {
+        var d = i - p; // < 0: ya pasó · 0: en pantalla · > 0: aún no llega
+        var a = Math.min(Math.abs(d), 1);
+        // Galería de fotos: el que sale se desliza a un lado, se achica y gira; el siguiente entra por el otro.
+        hito.style.transform =
+          "translate3d(" + (d * 120).toFixed(2) + "%,0,0) " +
+          "scale(" + (ajustes[i] * (1 - 0.16 * a)).toFixed(4) + ") " +
+          "rotate(" + (d * 5).toFixed(2) + "deg)";
+        hito.style.opacity = (1 - 0.8 * a).toFixed(3);
+        hito.style.visibility = Math.abs(d) >= 1 ? "hidden" : "";
+        hito.style.zIndex = String(10 - Math.round(a * 5));
+        hito.inert = i !== actual;
+      });
+
+      rodillo.style.transform = "translate3d(0," + (-p * 1.2).toFixed(4) + "em,0)";
+      relleno.style.transform = "scaleX(" + (p / (total - 1)).toFixed(4) + ")";
+      marcas.forEach(function (marca, i) {
+        marca.classList.toggle("linea-tiempo__hito--pasado", p >= i - 0.02);
+        marca.classList.toggle("linea-tiempo__hito--actual", i === actual);
+        if (i === actual) marca.setAttribute("aria-current", "step");
+        else marca.removeAttribute("aria-current");
+      });
+      anterior.disabled = actual === 0;
+      siguiente.disabled = actual === total - 1;
+    }
+
+    function pedirDibujo() {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(dibujar);
+      }
+    }
+
+    function remedir() {
+      if (!activo) return;
+      medir();
+      pedirDibujo();
+    }
+
+    // Lleva el scroll al punto donde el hito n queda quieto en pantalla.
+    function irA(n) {
+      if (!activo) return;
+      n = Math.max(0, Math.min(total - 1, n));
+      var inicio = galeria.getBoundingClientRect().top + window.scrollY;
+      var recorrido = galeria.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: inicio + (recorrido * n) / (total - 1), behavior: "smooth" });
+    }
+
+    anterior.addEventListener("click", function () { irA(actual - 1); });
+    siguiente.addEventListener("click", function () { irA(actual + 1); });
+    marcas.forEach(function (marca, i) {
+      marca.addEventListener("click", function () { irA(i); });
+    });
+
+    function limpiar() {
+      hitos.forEach(function (hito) {
+        hito.style.transform = "";
+        hito.style.opacity = "";
+        hito.style.visibility = "";
+        hito.style.zIndex = "";
+        hito.inert = false;
+      });
+    }
+
+    function elegirModo() {
+      var debeActivarse = consultaPantalla.matches && !consultaMovimiento.matches;
+      if (debeActivarse === activo) return;
+      activo = debeActivarse;
+      galeria.classList.toggle("galeria--activo", activo);
+      if (activo) {
+        window.addEventListener("scroll", pedirDibujo, { passive: true });
+        window.addEventListener("resize", remedir);
+        medir();
+        dibujar();
+      } else {
+        window.removeEventListener("scroll", pedirDibujo);
+        window.removeEventListener("resize", remedir);
+        limpiar();
+      }
+    }
+
+    [consultaPantalla, consultaMovimiento].forEach(function (consulta) {
+      escucharCambio(consulta, elegirModo);
+    });
+    elegirModo();
+
+    // Las medidas cambian al llegar la fuente Inter y al cambiar de idioma.
+    alCambiarTextos.push(remedir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remedir);
+
+    // Modo apilado (celular o movimiento reducido): cada hito aparece al entrar en pantalla.
+    if ("IntersectionObserver" in window) {
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("visible");
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      hitos.forEach(function (h) { observador.observe(h); });
+    } else {
+      hitos.forEach(function (h) { h.classList.add("visible"); });
+    }
+  }
+
+  iniciarGaleria();
+
+  /* ---------- Stack: órbitas con filtro por categoría ---------- */
+
+  function iniciarStack() {
+    var stack = document.getElementById("stack");
+    if (!stack) return;
+
+    var etiquetas = Array.prototype.slice.call(stack.querySelectorAll(".astro__etiqueta"));
+    var botones = Array.prototype.slice.call(stack.querySelectorAll("[data-filtro]"));
+    var descripcion = stack.querySelector(".stack__desc");
+    var sistema = stack.querySelector(".orbitas__sistema");
+    var pausa = stack.querySelector(".orbitas__pausa");
+    var textoPausa = pausa.querySelector("[data-i18n]");
+
+    // Cuántas tecnologías hay en cada categoría (se cuentan del HTML).
+    botones.forEach(function (boton) {
+      var cat = boton.getAttribute("data-filtro");
+      var cuenta = cat === "todo" ? etiquetas.length : etiquetas.filter(function (e) {
+        return e.getAttribute("data-cat") === cat;
+      }).length;
+      boton.querySelector(".filtro__cuenta").textContent = cuenta;
+    });
+
+    // Cambia la clave de traducción y el texto; así el idioma se mantiene al alternar.
+    function ponerTexto(el, clave) {
+      el.setAttribute("data-i18n", clave);
+      el.textContent = window.TEXTOS[idiomaActual][clave];
+    }
+
+    function filtrar(cat) {
+      botones.forEach(function (boton) {
+        boton.setAttribute("aria-pressed", String(boton.getAttribute("data-filtro") === cat));
+      });
+      etiquetas.forEach(function (e) {
+        var coincide = e.getAttribute("data-cat") === cat;
+        e.classList.toggle("es-resaltada", cat !== "todo" && coincide);
+        e.classList.toggle("es-apagada", cat !== "todo" && !coincide);
+      });
+      ponerTexto(descripcion, "stack.d." + cat);
+    }
+
+    botones.forEach(function (boton) {
+      boton.addEventListener("click", function () { filtrar(boton.getAttribute("data-filtro")); });
+    });
+
+    pausa.addEventListener("click", function () {
+      var pausado = pausa.getAttribute("aria-pressed") !== "true";
+      pausa.setAttribute("aria-pressed", String(pausado));
+      sistema.classList.toggle("orbitas--pausadas", pausado);
+      ponerTexto(textoPausa, pausado ? "stack.reanudar" : "stack.pausar");
+    });
+
+    // Fuera de pantalla las órbitas se detienen: no gastan batería girando sin que nadie las vea.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          sistema.classList.toggle("orbitas--fuera", !entrada.isIntersecting);
+        });
+      }).observe(sistema);
+    }
+  }
+
+  iniciarStack();
+
+  /* ---------- Contacto: copiar el correo y entrada al aparecer ---------- */
+
+  function iniciarContacto() {
+    var boton = document.querySelector("[data-copiar]");
+    if (boton) {
+      var etiqueta = boton.querySelector("[data-i18n]");
+      var correo = document.querySelector(".correo");
+      var vuelta = null;
+
+      function mostrar(clave, copiado) {
+        etiqueta.setAttribute("data-i18n", clave);
+        etiqueta.textContent = window.TEXTOS[idiomaActual][clave];
+        boton.classList.toggle("es-copiado", copiado);
+      }
+
+      function terminar(copiado) {
+        if (!copiado && correo) {
+          // Sin acceso al portapapeles: deja el correo seleccionado para copiarlo a mano.
+          var rango = document.createRange();
+          rango.selectNodeContents(correo);
+          var seleccion = window.getSelection();
+          seleccion.removeAllRanges();
+          seleccion.addRange(rango);
+        }
+        mostrar(copiado ? "contacto.copiado" : "contacto.copiarError", copiado);
+        clearTimeout(vuelta);
+        vuelta = setTimeout(function () { mostrar("contacto.copiar", false); }, 2200);
+      }
+
+      boton.addEventListener("click", function () {
+        var texto = boton.getAttribute("data-copiar");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(function () { terminar(true); }, function () { terminar(false); });
+        } else {
+          terminar(false);
+        }
+      });
+    }
+
+    var bloques = document.querySelectorAll(".revelar");
+    if ("IntersectionObserver" in window) {
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          // También los que ya quedaron arriba, por ejemplo al saltar directo al final.
+          if (entrada.isIntersecting || entrada.boundingClientRect.top < 0) {
+            entrada.target.classList.add("visible");
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      bloques.forEach(function (b) { observador.observe(b); });
+    } else {
+      bloques.forEach(function (b) { b.classList.add("visible"); });
+    }
+  }
+
+  iniciarContacto();
 })();

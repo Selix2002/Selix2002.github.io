@@ -17,7 +17,7 @@
   <a class="saltar" href="#contenido" data-i18n="a11y.saltar">Saltar al contenido</a>
 
   <header class="barra" id="barra">
-    <a class="barra__logo" href="#inicio" aria-label="Sebastián Muñoz, inicio">SM<span>.</span></a>
+    <a class="barra__logo" href="#inicio" aria-label="Sebastián Muñoz, inicio" data-i18n-attr="aria-label:a11y.inicio">SM<span>.</span></a>
 
     <nav class="barra__nav" aria-label="Principal" data-i18n-attr="aria-label:a11y.navPrincipal">
       <span class="barra__indicador" aria-hidden="true"></span>
@@ -51,7 +51,7 @@
       </div>
 
       <div class="portada__contenido">
-        <p class="portada__rol aparecer" data-i18n="hero.rol">Ingeniero Civil en Informática — Punta Arenas, Chile</p>
+        <p class="portada__rol aparecer" data-i18n="hero.rol">Ingeniero Civil en Informática</p>
 
         <h1 class="portada__nombre" id="portada-nombre">
           <span class="linea"><span class="linea__texto">Sebastián</span></span>
@@ -175,7 +175,7 @@
                 <div class="mock-aws__marco">
                   <span class="mock-aws__iam" data-i18n="mock.iam">IAM · mínimo privilegio</span>
                   <div class="mock-aws__fila">
-                    <span class="nodo">Cliente</span><span class="enlace"></span>
+                    <span class="nodo" data-i18n="mock.cliente">Cliente</span><span class="enlace"></span>
                     <span class="nodo nodo--claro">API Gateway</span><span class="enlace"></span>
                     <span class="nodo">Lambda</span>
                   </div>
@@ -234,7 +234,292 @@
         </a>
       </div>
     </section>
+
+    <!-- ===================== Experiencia ===================== -->
+    <section class="experiencia" id="experiencia" aria-labelledby="experiencia-titulo">
+      <div class="galeria" id="galeria">
+        <div class="galeria__fijo">
+          <header class="galeria__cabecera">
+            <div class="galeria__titulos">
+              <p class="ceja" data-i18n="exp.ceja">Experiencia</p>
+              <h2 class="galeria__titulo" id="experiencia-titulo">
+                <span data-i18n="exp.titulo1">Dónde trabajé,</span>
+                <span class="gris" data-i18n="exp.titulo2">y qué dejé funcionando.</span>
+              </h2>
+            </div>
+            <div class="galeria__control">
+              <p class="galeria__contador" aria-hidden="true">
+                <span class="galeria__ventana"><span class="galeria__rodillo"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></span>
+                <span>/ 05</span>
+              </p>
+              <div class="galeria__flechas">
+                <button type="button" class="galeria__flecha" data-paso="-1" aria-label="Hito anterior" data-i18n-attr="aria-label:exp.anterior">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" class="galeria__flecha" data-paso="1" aria-label="Hito siguiente" data-i18n-attr="aria-label:exp.siguiente">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="galeria__pista">
+            <!-- Hito 1 -->
+            <article class="hito" aria-labelledby="h1-cargo">
+              <span class="hito__marca" aria-hidden="true">2025</span>
+              <div class="hito__meta">
+                <span class="hito__fecha">2025 — 2026</span>
+                <span class="hito__etiqueta hito__etiqueta--clara" data-i18n="h1.etiqueta">En producción</span>
+              </div>
+              <div class="hito__cabeza">
+                <h3 class="hito__cargo" id="h1-cargo" data-i18n="h1.cargo">Desarrollador Fullstack</h3>
+                <p class="hito__org"><span data-i18n="h1.org">Universidad de Los Lagos (cliente)</span> · <a href="https://microlabcepas.ulagos.cl/login" target="_blank" rel="noopener">microlabcepas.ulagos.cl</a></p>
+              </div>
+              <ul class="hito__lista">
+                <li data-i18n="h1.l1">Plataforma en producción para la gestión científica de cepas, usada por los investigadores del laboratorio.</li>
+                <li data-i18n="h1.l2">Chat con IA que consulta la base de datos en lenguaje natural (LLM + búsqueda semántica).</li>
+                <li data-i18n="h1.l3">Auditoría de seguridad: inyección de consultas, prompt injection y fuerza bruta con rate limiting en Redis.</li>
+              </ul>
+              <ul class="hito__tec" aria-label="Tecnologías" data-i18n-attr="aria-label:exp.tecnologias">
+                <li>React</li><li>TypeScript</li><li>Python · Litestar</li><li>MongoDB</li><li>Redis</li><li>LLM</li><li>Linux</li>
+              </ul>
+            </article>
+
+            <!-- Hito 2 -->
+            <article class="hito" aria-labelledby="h2-cargo">
+              <span class="hito__marca" aria-hidden="true">2025</span>
+              <div class="hito__meta">
+                <span class="hito__fecha" data-i18n="h2.fecha">Oct 2025 — Ene 2026</span>
+                <span class="hito__etiqueta" data-i18n="h2.etiqueta">España</span>
+              </div>
+              <div class="hito__cabeza">
+                <h3 class="hito__cargo" id="h2-cargo" data-i18n="h2.cargo">Pasantía internacional — Cloud y Seguridad</h3>
+                <p class="hito__org" data-i18n="h2.org">Equipo de 4 personas</p>
+              </div>
+              <ul class="hito__lista">
+                <li data-i18n="h2.l1">Aplicación serverless en AWS definida como código con Terraform.</li>
+                <li data-i18n="h2.l2">Backend migrado a Lambda y datos a DynamoDB, con Cognito e IAM de mínimo privilegio.</li>
+                <li data-i18n="h2.l3">Formación en auditoría y seguridad informática según normativa de la Unión Europea.</li>
+              </ul>
+              <ul class="hito__tec" aria-label="Tecnologías" data-i18n-attr="aria-label:exp.tecnologias">
+                <li>AWS</li><li>Terraform</li><li>Lambda</li><li>DynamoDB</li><li>Cognito</li><li>Node.js</li>
+              </ul>
+            </article>
+
+            <!-- Hito 3 -->
+            <article class="hito" aria-labelledby="h3-cargo">
+              <span class="hito__marca" aria-hidden="true">2024</span>
+              <div class="hito__meta">
+                <span class="hito__fecha" data-i18n="h3.fecha">Ene — Abr 2024</span>
+                <span class="hito__etiqueta" data-i18n="h3.etiqueta">Práctica profesional</span>
+              </div>
+              <div class="hito__cabeza">
+                <h3 class="hito__cargo" id="h3-cargo" data-i18n="h3.cargo">Administración de cuentas</h3>
+                <p class="hito__org" data-i18n="h3.org">Hospital Naval de Punta Arenas</p>
+              </div>
+              <p class="hito__desc" data-i18n="h3.desc">Plataforma para administrar las cuentas internas del hospital y automatizar sus procesos administrativos.</p>
+              <ul class="hito__tec" aria-label="Tecnologías" data-i18n-attr="aria-label:exp.tecnologias">
+                <li>PHP</li><li>JavaScript</li><li>HTML · CSS</li><li>PostgreSQL</li>
+              </ul>
+            </article>
+
+            <!-- Hito 4 -->
+            <article class="hito" aria-labelledby="h4-cargo">
+              <span class="hito__marca" aria-hidden="true">2023</span>
+              <div class="hito__meta">
+                <span class="hito__fecha">2023</span>
+                <span class="hito__etiqueta" data-i18n="exp.practica">Práctica</span>
+              </div>
+              <div class="hito__fila">
+                <div class="hito__cuerpo">
+                  <div class="hito__cabeza">
+                    <h3 class="hito__cargo" id="h4-cargo" data-i18n="h4.cargo">Cálculo de tarifas eléctricas</h3>
+                    <p class="hito__org" data-i18n="h4.org">EDELMAG · Región de Magallanes</p>
+                  </div>
+                  <p class="hito__desc" data-i18n="h4.desc">Plataforma web que automatiza el cálculo de tarifas eléctricas para clientes finales.</p>
+                </div>
+                <p class="hito__cifra">
+                  <span class="hito__numero" data-i18n="h4.cifra">−90 %</span>
+                  <span class="hito__nota" data-i18n="h4.nota">de errores frente al cálculo manual</span>
+                </p>
+              </div>
+              <ul class="hito__tec" aria-label="Tecnologías" data-i18n-attr="aria-label:exp.tecnologias">
+                <li>React</li><li>JavaScript</li><li>Python</li><li>PostgreSQL</li>
+              </ul>
+            </article>
+
+            <!-- Hito 5 -->
+            <article class="hito" aria-labelledby="h5-cargo">
+              <span class="hito__marca" aria-hidden="true">2023</span>
+              <div class="hito__meta">
+                <span class="hito__fecha">2023</span>
+                <span class="hito__etiqueta" data-i18n="exp.practica">Práctica</span>
+              </div>
+              <div class="hito__cabeza">
+                <h3 class="hito__cargo" id="h5-cargo" data-i18n="h5.cargo">IA para detección de aves silvestres</h3>
+                <p class="hito__org" data-i18n="h5.org">HIF (Highly Innovative Fuels) · Región de Magallanes</p>
+              </div>
+              <p class="hito__desc" data-i18n="h5.desc">Entrenamiento y validación de modelos de machine learning para análisis de imágenes, en un proyecto de energías renovables e hidrógeno verde.</p>
+              <ul class="hito__tec" aria-label="Tecnologías" data-i18n-attr="aria-label:exp.tecnologias">
+                <li>Python</li><li>Machine Learning</li>
+              </ul>
+            </article>
+          </div>
+
+          <nav class="linea-tiempo" aria-label="Línea de tiempo" data-i18n-attr="aria-label:exp.lineaTiempo">
+            <span class="linea-tiempo__riel" aria-hidden="true"><span class="linea-tiempo__relleno"></span></span>
+            <button type="button" class="linea-tiempo__hito" data-ir="0"><span class="linea-tiempo__punto" aria-hidden="true"></span><span class="linea-tiempo__fecha">2025 — 26</span><span class="linea-tiempo__lugar">U. de Los Lagos</span></button>
+            <button type="button" class="linea-tiempo__hito" data-ir="1"><span class="linea-tiempo__punto" aria-hidden="true"></span><span class="linea-tiempo__fecha">2025 — 26</span><span class="linea-tiempo__lugar" data-i18n="exp.m2">Pasantía España</span></button>
+            <button type="button" class="linea-tiempo__hito" data-ir="2"><span class="linea-tiempo__punto" aria-hidden="true"></span><span class="linea-tiempo__fecha">2024</span><span class="linea-tiempo__lugar" data-i18n="exp.m3">Hospital Naval</span></button>
+            <button type="button" class="linea-tiempo__hito" data-ir="3"><span class="linea-tiempo__punto" aria-hidden="true"></span><span class="linea-tiempo__fecha">2023</span><span class="linea-tiempo__lugar">EDELMAG</span></button>
+            <button type="button" class="linea-tiempo__hito" data-ir="4"><span class="linea-tiempo__punto" aria-hidden="true"></span><span class="linea-tiempo__fecha">2023</span><span class="linea-tiempo__lugar">HIF</span></button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Stack ===================== -->
+    <section class="stack" id="stack" aria-labelledby="stack-titulo">
+      <div class="stack__contenido">
+        <header class="stack__texto">
+          <p class="ceja" data-i18n="stack.ceja">Stack</p>
+          <h2 class="stack__titulo" id="stack-titulo">
+            <span data-i18n="stack.titulo1">Todo lo que</span><br>
+            <span class="gris" data-i18n="stack.titulo2">gira en mi trabajo.</span>
+          </h2>
+
+          <div class="filtros" role="group" aria-label="Filtrar por categoría" data-i18n-attr="aria-label:stack.filtrar">
+            <button type="button" class="filtro" data-filtro="todo" aria-pressed="true"><span data-i18n="stack.f.todo">Todo</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="len" aria-pressed="false"><span data-i18n="stack.f.len">Lenguajes</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="dev" aria-pressed="false"><span data-i18n="stack.f.dev">Desarrollo</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="datos" aria-pressed="false"><span data-i18n="stack.f.datos">Datos</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="cloud" aria-pressed="false"><span data-i18n="stack.f.cloud">Cloud y DevOps</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="seg" aria-pressed="false"><span data-i18n="stack.f.seg">Seguridad</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="ia" aria-pressed="false"><span data-i18n="stack.f.ia">IA</span><span class="filtro__cuenta"></span></button>
+            <button type="button" class="filtro" data-filtro="red" aria-pressed="false"><span data-i18n="stack.f.red">Redes</span><span class="filtro__cuenta"></span></button>
+          </div>
+
+          <!-- main.js cambia la clave (stack.d.<categoría>) al filtrar -->
+          <p class="stack__desc" aria-live="polite" data-i18n="stack.d.todo">Tres órbitas: lenguajes al centro, frameworks y datos al medio, y afuera cloud, seguridad, IA y redes.</p>
+
+          <div class="stack__certs">
+            <span>CCNA 1 · 2 · 3 <span class="stack__nota">— Cisco NetAcad</span></span>
+            <span>AWS Solutions Architect – Associate <span class="stack__nota" data-i18n="stack.preparacion">— en preparación</span></span>
+          </div>
+        </header>
+
+        <div class="orbitas">
+          <div class="orbitas__sistema">
+            <span class="orbitas__aro orbitas__aro--1" aria-hidden="true"></span>
+            <span class="orbitas__aro orbitas__aro--2" aria-hidden="true"></span>
+            <span class="orbitas__aro orbitas__aro--3" aria-hidden="true"></span>
+            <div class="orbitas__nucleo" aria-hidden="true">
+              <span class="orbitas__pulso"></span>
+              <span class="orbitas__centro"><b>SM.</b><small>stack</small></span>
+            </div>
+
+            <!-- Cada anillo reparte sus elementos según --i (posición) y --n (cantidad, en el CSS). -->
+            <ul class="anillo anillo--1" aria-label="Lenguajes" data-i18n-attr="aria-label:stack.f.len">
+              <li class="astro" style="--i:0"><span class="astro__giro"><span class="astro__etiqueta" data-cat="len">Python</span></span></li>
+              <li class="astro" style="--i:1"><span class="astro__giro"><span class="astro__etiqueta" data-cat="len">TypeScript</span></span></li>
+              <li class="astro" style="--i:2"><span class="astro__giro"><span class="astro__etiqueta" data-cat="len">JavaScript</span></span></li>
+              <li class="astro" style="--i:3"><span class="astro__giro"><span class="astro__etiqueta" data-cat="len">SQL</span></span></li>
+              <li class="astro" style="--i:4"><span class="astro__giro"><span class="astro__etiqueta" data-cat="len">PHP</span></span></li>
+              <li class="astro" style="--i:5"><span class="astro__giro"><span class="astro__etiqueta" data-cat="len">C</span></span></li>
+            </ul>
+
+            <ul class="anillo anillo--2" aria-label="Frameworks y datos" data-i18n-attr="aria-label:stack.anillo2">
+              <li class="astro" style="--i:0"><span class="astro__giro"><span class="astro__etiqueta" data-cat="dev">React</span></span></li>
+              <li class="astro" style="--i:1"><span class="astro__giro"><span class="astro__etiqueta" data-cat="dev">TailwindCSS</span></span></li>
+              <li class="astro" style="--i:2"><span class="astro__giro"><span class="astro__etiqueta" data-cat="dev">Litestar</span></span></li>
+              <li class="astro" style="--i:3"><span class="astro__giro"><span class="astro__etiqueta" data-cat="dev">SQLAlchemy</span></span></li>
+              <li class="astro" style="--i:4"><span class="astro__giro"><span class="astro__etiqueta" data-cat="dev">Express</span></span></li>
+              <li class="astro" style="--i:5"><span class="astro__giro"><span class="astro__etiqueta" data-cat="datos">PostgreSQL</span></span></li>
+              <li class="astro" style="--i:6"><span class="astro__giro"><span class="astro__etiqueta" data-cat="datos">MongoDB</span></span></li>
+              <li class="astro" style="--i:7"><span class="astro__giro"><span class="astro__etiqueta" data-cat="datos">DynamoDB</span></span></li>
+              <li class="astro" style="--i:8"><span class="astro__giro"><span class="astro__etiqueta" data-cat="datos">Redis</span></span></li>
+            </ul>
+
+            <ul class="anillo anillo--3" aria-label="Cloud, seguridad, IA y redes" data-i18n-attr="aria-label:stack.anillo3">
+              <li class="astro" style="--i:0"><span class="astro__giro"><span class="astro__etiqueta" data-cat="cloud">AWS</span></span></li>
+              <li class="astro" style="--i:1"><span class="astro__giro"><span class="astro__etiqueta" data-cat="cloud">Terraform</span></span></li>
+              <li class="astro" style="--i:2"><span class="astro__giro"><span class="astro__etiqueta" data-cat="cloud">Docker</span></span></li>
+              <li class="astro" style="--i:3"><span class="astro__giro"><span class="astro__etiqueta" data-cat="cloud">Linux</span></span></li>
+              <li class="astro" style="--i:4"><span class="astro__giro"><span class="astro__etiqueta" data-cat="cloud">GitHub Actions</span></span></li>
+              <li class="astro" style="--i:5"><span class="astro__giro"><span class="astro__etiqueta" data-cat="seg">IAM</span></span></li>
+              <li class="astro" style="--i:6"><span class="astro__giro"><span class="astro__etiqueta" data-cat="seg">OAuth 2.0</span></span></li>
+              <li class="astro" style="--i:7"><span class="astro__giro"><span class="astro__etiqueta" data-cat="seg">Rate limiting</span></span></li>
+              <li class="astro" style="--i:8"><span class="astro__giro"><span class="astro__etiqueta" data-cat="seg" data-i18n="stack.auditoria">Auditoría</span></span></li>
+              <li class="astro" style="--i:9"><span class="astro__giro"><span class="astro__etiqueta" data-cat="seg" data-i18n="stack.secretos">Secretos</span></span></li>
+              <li class="astro" style="--i:10"><span class="astro__giro"><span class="astro__etiqueta" data-cat="ia">LLM</span></span></li>
+              <li class="astro" style="--i:11"><span class="astro__giro"><span class="astro__etiqueta" data-cat="ia">Embeddings</span></span></li>
+              <li class="astro" style="--i:12"><span class="astro__giro"><span class="astro__etiqueta" data-cat="ia">scikit-learn</span></span></li>
+              <li class="astro" style="--i:13"><span class="astro__giro"><span class="astro__etiqueta" data-cat="red">CCNA</span></span></li>
+            </ul>
+          </div>
+
+          <button type="button" class="orbitas__pausa" aria-pressed="false">
+            <svg class="orbitas__icono-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="orbitas__icono-seguir" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <span data-i18n="stack.pausar">Pausar órbitas</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contacto ===================== -->
+    <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+      <!-- Cierre: la misma foto de la portada, difuminada, bajo un velo que viene del tono de Stack -->
+      <div class="contacto__foto" aria-hidden="true"></div>
+      <div class="contacto__velo" aria-hidden="true"></div>
+      <div class="contacto__contenido">
+        <header class="contacto__cabecera revelar">
+          <p class="ceja" data-i18n="contacto.ceja">Contacto</p>
+          <h2 class="contacto__titulo" id="contacto-titulo">
+            <span data-i18n="contacto.titulo1">¿Construimos algo</span><br>
+            <span class="gris" data-i18n="contacto.titulo2">juntos?</span>
+          </h2>
+        </header>
+
+        <div class="contacto__correo revelar" style="--retraso: .12s">
+          <a class="correo" href="mailto:sebamunoz2021@gmail.com">sebamunoz2021@gmail.com</a>
+          <button type="button" class="copiar" data-copiar="sebamunoz2021@gmail.com">
+            <svg class="copiar__icono" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <svg class="copiar__ok" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            <span aria-live="polite" data-i18n="contacto.copiar">Copiar correo</span>
+          </button>
+        </div>
+
+        <div class="enlaces revelar" style="--retraso: .24s">
+          <a class="enlace-tarjeta" href="https://www.linkedin.com/in/sebasti%C3%A1n-mu%C3%B1oz-654924424" target="_blank" rel="noopener">
+            <span class="enlace-tarjeta__red">LinkedIn
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="enlace-tarjeta__valor">Sebastián Muñoz</span>
+          </a>
+          <a class="enlace-tarjeta" href="https://github.com/Selix2002" target="_blank" rel="noopener">
+            <span class="enlace-tarjeta__red">GitHub
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="enlace-tarjeta__valor">@Selix2002</span>
+          </a>
+          <a class="enlace-tarjeta enlace-tarjeta--descarga" href="cv/cv-sebastian-munoz-es.pdf" download data-i18n-attr="href:hero.cvHref">
+            <span class="enlace-tarjeta__red"><span data-i18n="contacto.cv">Currículum</span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </span>
+            <span class="enlace-tarjeta__valor" data-i18n="contacto.cvValor">Descargar CV (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <div class="pie__contenido">
+      <span class="pie__estado"><span class="pie__punto" aria-hidden="true"></span><span data-i18n="pie.estado">Disponible · remoto o presencial</span></span>
+      <span class="pie__copy">© 2026 Sebastián Muñoz</span>
+    </div>
+  </footer>
 
   <script src="assets/js/textos.js"></script>
   <script src="assets/js/main.js"></script>
